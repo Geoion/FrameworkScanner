@@ -1,12 +1,156 @@
 [
   {
+    "id": "CVE-2026-70612",
+    "cveId": "CVE-2026-70612",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "Sandboxed iframes can launch external protocol handlers",
+    "affectedVersionRange": "< 39.8.8, < 40.9.0, < 41.2.1",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70611",
+    "cveId": "CVE-2026-70611",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "DevTools embedder handler executes arbitrary files via shell open",
+    "affectedVersionRange": "< 39.8.9, < 40.9.2, < 41.2.1",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70610",
+    "cveId": "CVE-2026-70610",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "contextBridge object copy honors prototype setters",
+    "affectedVersionRange": "< 39.8.9, < 40.9.2, < 41.2.2",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70609",
+    "cveId": "CVE-2026-70609",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "DevTools JavaScript injection via unsanitized dock state parameter",
+    "affectedVersionRange": "< 39.8.7, < 40.9.0, < 41.2.0",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70608",
+    "cveId": "CVE-2026-70608",
+    "framework": "electron",
+    "severity": "high",
+    "summary": "Sandboxed iframe can bypass the allow-popups restriction via the OpenURL navigation path",
+    "affectedVersionRange": "< 39.8.10, < 41.10.3, < 42.0.1",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70607",
+    "cveId": "CVE-2026-70607",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "window.open features string controls some window options considered privileged",
+    "affectedVersionRange": "< 39.8.8, < 40.9.0, < 41.2.1",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70606",
+    "cveId": "CVE-2026-70606",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "ProtocolResponse.url reuses the default session cache instead of the registering session",
+    "affectedVersionRange": "< 40.10.6, < 41.9.1, < 42.5.1, < 43.0.0",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70605",
+    "cveId": "CVE-2026-70605",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "HTTP redirect followed into local file loader",
+    "affectedVersionRange": "< 39.8.8, < 40.9.1, < 41.2.1",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70604",
+    "cveId": "CVE-2026-70604",
+    "framework": "electron",
+    "severity": "high",
+    "summary": "Custom protocol with supportFetchAPI but not corsEnabled allows cross-origin reads",
+    "affectedVersionRange": "< 39.8.10, < 40.9.3, < 41.4.0, < 42.0.0",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70602",
+    "cveId": "CVE-2026-70602",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "Extension tab APIs operate across session boundaries",
+    "affectedVersionRange": "< 39.8.8, < 40.9.0, < 41.2.1",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70603",
+    "cveId": "CVE-2026-70603",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "shell.openPath path validation bypass via embedded null byte",
+    "affectedVersionRange": "< 39.8.6, < 40.9.0, < 41.1.1",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70600",
+    "cveId": "CVE-2026-70600",
+    "framework": "electron",
+    "severity": "low",
+    "summary": "Cross-origin iframe can position native autofill popup",
+    "affectedVersionRange": "< 39.8.8, < 40.9.1, < 41.2.1",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70599",
+    "cveId": "CVE-2026-70599",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "Permission check handler receives main frame origin instead of requesting iframe origin",
+    "affectedVersionRange": "< 39.8.7, < 40.9.0, < 41.2.0",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70598",
+    "cveId": "CVE-2026-70598",
+    "framework": "electron",
+    "severity": "low",
+    "summary": "Off-screen rendering trusts GPU-supplied geometry over shared-memory size",
+    "affectedVersionRange": "< 39.8.10, < 40.9.0, < 41.2.1",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-70597",
+    "cveId": "CVE-2026-70597",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "Parent process code-sign check is spoofable",
+    "affectedVersionRange": "< 39.8.8, < 40.9.1, < 41.2.1",
+    "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-54257",
+    "cveId": "CVE-2026-54257",
+    "framework": "electron",
+    "severity": "critical",
+    "summary": "Buffer performs incorrect byte length calculations resulting in heap buffer under/overflow",
+    "affectedVersionRange": "< 42.3.3",
+    "recordedAt": "2026-08-28"
+  },
+  {
     "id": "CVE-2026-34780",
     "cveId": "CVE-2026-34780",
     "framework": "electron",
     "severity": "high",
     "summary": "Context Isolation bypass via contextBridge VideoFrame transfer; attacker in main world can access isolated world Node.js APIs",
     "affectedVersionRange": "< 39.8.0, < 40.7.0, < 41.0.0",
-    "recordedAt": "2026-07-15"
+    "recordedAt": "2026-08-28"
   },
   {
     "id": "CVE-2026-34769",
@@ -15,7 +159,7 @@
     "severity": "high",
     "summary": "Renderer command-line switch injection via undocumented commandLineSwitches webPreference",
     "affectedVersionRange": "< 38.8.6, < 39.8.0, < 40.7.0, < 41.0.0",
-    "recordedAt": "2026-07-15"
+    "recordedAt": "2026-08-28"
   },
   {
     "id": "CVE-2026-34774",
@@ -24,7 +168,7 @@
     "severity": "high",
     "summary": "Use-after-free in offscreen child window paint callback when parent WebContents is destroyed before child",
     "affectedVersionRange": "< 39.8.1, < 40.7.0, < 41.0.0",
-    "recordedAt": "2026-07-15"
+    "recordedAt": "2026-08-28"
   },
   {
     "id": "CVE-2026-34771",
@@ -33,7 +177,7 @@
     "severity": "high",
     "summary": "Use-after-free in fullscreen, pointer-lock, or keyboard-lock permission request callbacks",
     "affectedVersionRange": "< 38.8.6, < 39.8.0, < 40.7.0, < 41.0.0",
-    "recordedAt": "2026-07-15"
+    "recordedAt": "2026-08-28"
   },
   {
     "id": "CVE-2026-34770",
@@ -42,6 +186,6 @@
     "severity": "high",
     "summary": "Use-after-free in powerMonitor module after native object is garbage-collected",
     "affectedVersionRange": "< 38.8.6, < 39.8.1, < 40.8.0, < 41.0.0",
-    "recordedAt": "2026-07-15"
+    "recordedAt": "2026-08-28"
   }
 ]

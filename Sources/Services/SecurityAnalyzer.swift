@@ -64,23 +64,27 @@ struct SecurityDataStatus: Equatable {
 
 struct SecurityAnalyzer {
     // SECURITY_RULES_METADATA_START
-    private static let securityRulesVersion = "2026.07.15"
-    private static let securityRulesLastReviewedAt = "2026-07-15"
+    private static let securityRulesVersion = "2026.08.28"
+    private static let securityRulesLastReviewedAt = "2026-08-28"
     private static let securityRulesReminderThresholdDays = 30
     // SECURITY_RULES_METADATA_END
 
-    // 已知安全的最低 Electron 主版本（Electron 39+ 目前无已知未修复 CVE）
-    private static let minSafeElectronMajor = 41
+    // 已知安全的最低 Electron 主版本（由 scripts/update_security_rules.sh 根据 CVE 数据自动计算）
+    private static let minSafeElectronMajor = 43
 
     // 从 Resources/CVE/*.json 加载所有框架的 CVE 数据
+    // 注意：XcodeGen 以文件引用方式打包资源，构建产物中 CVE 的 JSON 会被平铺到
+    // Resources 根目录而非 CVE/ 子目录，因此需在子目录不存在时回退到资源根目录。
     private static let allVulnerabilities: [SecurityIssue] = loadAllCVEs()
 
     private static func loadAllCVEs() -> [SecurityIssue] {
-        guard let cveDir = Bundle.main.resourceURL?.appendingPathComponent("CVE") else {
+        guard let resourceURL = Bundle.main.resourceURL else {
             return []
         }
+        let cveDir = resourceURL.appendingPathComponent("CVE")
+        let searchDir = FileManager.default.fileExists(atPath: cveDir.path) ? cveDir : resourceURL
         let jsonFiles = (try? FileManager.default.contentsOfDirectory(
-            at: cveDir,
+            at: searchDir,
             includingPropertiesForKeys: nil
         ).filter { $0.pathExtension == "json" }) ?? []
 

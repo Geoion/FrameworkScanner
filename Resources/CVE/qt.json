@@ -6,7 +6,7 @@
     "severity": "high",
     "summary": "Type confusion and heap-buffer-overflow in Qt SVG marker/mask handling via crafted SVG image",
     "affectedVersionRange": "< 6.8.8, < 6.11.1",
-    "recordedAt": "2026-07-15"
+    "recordedAt": "2026-08-28"
   },
   {
     "id": "CVE-2025-14576",
@@ -15,6 +15,6 @@
     "severity": "high",
     "summary": "QML/JavaScript code injection in Qt Quick VectorImage component via malicious SVG node IDs",
     "affectedVersionRange": "< 6.8.7, < 6.10.2",
-    "recordedAt": "2026-07-15"
+    "recordedAt": "2026-08-28"
   }
 ]
