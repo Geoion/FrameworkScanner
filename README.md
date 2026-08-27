@@ -75,6 +75,12 @@ scripts/update_security_rules.sh --threshold 21
 
 ## Changelog
 
+### v1.1.4
+
+- **CVE refresh**: Updated Electron vulnerability list with 16 new advisories (2026-08, CVE-2026-70597…70612) and added missing critical CVE-2026-54257; `minSafeElectronMajor` raised to 43
+- **Data freshness**: Security rules reviewed 2026-08-28 (`securityRulesVersion` 2026.08.28)
+- **Fix**: CVE data was never loaded in packaged builds — XcodeGen flattens `Resources/CVE/*.json` into the bundle resource root, so the `CVE/` subdirectory lookup always came up empty. The analyzer now falls back to the resource root
+
 ### v1.1.3
 
 - **CVE refresh**: Updated Electron / Qt / Python / CEF vulnerability lists (2026-07); `minSafeElectronMajor` raised to 41
