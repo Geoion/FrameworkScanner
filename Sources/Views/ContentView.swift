@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 struct ContentView: View {
     @EnvironmentObject private var viewModel: ScannerViewModel
@@ -321,17 +322,37 @@ struct TippedHeaderLabel: View {
 
 struct AppListView: View {
     @EnvironmentObject private var viewModel: ScannerViewModel
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 0) {
                 ForEach(viewModel.filteredApps) { app in
-                    AppRowView(app: app)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
+                    AppRowView(
+                        app: app,
+                        isSelected: viewModel.selectedDetailApp?.id == app.id
+                    ) {
+                        viewModel.selectedDetailApp = app
+                        openWindow(id: "app-detail")
+                        focusAppDetailWindow()
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
                     Divider().padding(.leading, 12)
                 }
             }
+        }
+    }
+
+    private func focusAppDetailWindow() {
+        DispatchQueue.main.async {
+            let appName = viewModel.selectedDetailApp?.name
+            let window = NSApp.windows.last { window in
+                window.identifier?.rawValue == "app-detail"
+                    || window.title == L("App Details")
+                    || (appName != nil && window.title == appName)
+            }
+            window?.makeKeyAndOrderFront(nil)
         }
     }
 }
