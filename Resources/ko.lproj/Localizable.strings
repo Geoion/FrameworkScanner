@@ -47,6 +47,9 @@
 "Electron Disk" = "Electron 디스크";
 
 /* Detail */
+"App Details" = "앱 세부정보";
+"Select an app from the list to view details." = "목록에서 앱을 선택하면 세부정보가 표시됩니다.";
+"Show in Finder" = "Finder에서 보기";
 "No embedded frameworks" = "내장 프레임워크 없음";
 
 /* Export */
