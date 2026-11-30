@@ -47,6 +47,9 @@
 "Electron Disk" = "Electron 使用量";
 
 /* Detail */
+"App Details" = "アプリの詳細";
+"Select an app from the list to view details." = "リストからアプリを選択して詳細を表示します。";
+"Show in Finder" = "Finder に表示";
 "No embedded frameworks" = "埋め込みフレームワークなし";
 
 /* Export */
