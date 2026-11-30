@@ -75,11 +75,14 @@ scripts/update_security_rules.sh --threshold 21
 
 ## Changelog
 
-### Unreleased
+### v1.1.5
 
+- **New frameworks**: Layered signatures + binary fingerprints; added Electrobun, Deno desktop, Valdi, NW.js and related 2026 desktop detections
+- **CVE coverage**: Security analysis now covers Qt / CEF / JVM / .NET / Unity kernels in addition to Electron
 - **CVE refresh**: Added 14 Electron advisories published after 2026-08-28 (CVE-2026-102672…102677, CVE-2026-113796…113800, CVE-2026-114121/114122/114124, CVE-2026-115570); `minSafeElectronMajor` raised to 45
 - **Data freshness**: Security rules reviewed 2026-11-30 (`securityRulesVersion` 2026.11.30)
 - **Fix**: Version-range matching now compares within support lines (per major for Electron; per major.minor for Python/Qt) so patched releases on an older line are not flagged via a newer line's upper bound
+- **UX / perf**: Dedicated app detail window; Mach-O-based architecture and linked-lib reads; faster directory size calculation
 
 ### v1.1.4
 

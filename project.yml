@@ -35,15 +35,15 @@ targets:
     info:
       path: Resources/Info.plist
       properties:
-        CFBundleShortVersionString: "1.1.4"
-        CFBundleVersion: "4"
+        CFBundleShortVersionString: "1.1.5"
+        CFBundleVersion: "5"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.eskiyin.FrameworkScanner
         PRODUCT_NAME: FrameworkScanner
         INFOPLIST_FILE: Resources/Info.plist
-        MARKETING_VERSION: "1.1.4"
-        CURRENT_PROJECT_VERSION: "4"
+        MARKETING_VERSION: "1.1.5"
+        CURRENT_PROJECT_VERSION: "5"
         CODE_SIGN_IDENTITY: "-"
         SKIP_INSTALL: NO
       configs:
