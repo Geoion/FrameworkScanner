@@ -1,20 +1,100 @@
 [
   {
-    "id": "CVE-2026-6210",
+    "id": "qt:CVE-2026-6210",
     "cveId": "CVE-2026-6210",
     "framework": "qt",
     "severity": "high",
     "summary": "Type confusion and heap-buffer-overflow in Qt SVG marker/mask handling via crafted SVG image",
-    "affectedVersionRange": "< 6.8.8, < 6.11.1",
-    "recordedAt": "2026-08-28"
+    "affectedVersionRange": ">= 6.0.0, < 6.8.8 || >= 6.9.0, < 6.11.1",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://www.qt.io/blog/tag/security",
+    "publishedAt": "2026-08-28"
   },
   {
-    "id": "CVE-2025-14576",
+    "id": "qt:CVE-2025-14576",
     "cveId": "CVE-2025-14576",
     "framework": "qt",
     "severity": "high",
     "summary": "QML/JavaScript code injection in Qt Quick VectorImage component via malicious SVG node IDs",
-    "affectedVersionRange": "< 6.8.7, < 6.10.2",
-    "recordedAt": "2026-08-28"
+    "affectedVersionRange": ">= 6.0.0, < 6.8.7 || >= 6.9.0, < 6.10.2",
+    "recordedAt": "2026-11-30",
+    "publishedAt": "2025-12-01"
+  },
+  {
+    "id": "qt:CVE-2026-8168",
+    "cveId": "CVE-2026-8168",
+    "framework": "qt",
+    "severity": "high",
+    "summary": "Denial-of-service via unbounded recursion when parsing deeply nested SVG content",
+    "affectedVersionRange": ">= 4.1.0, < 6.8.9 || >= 6.9.0, < 6.11.2",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://www.qt.io/blog/security-advisory-cve-2026-8168",
+    "publishedAt": "2026-10-19"
+  },
+  {
+    "id": "qt:CVE-2026-101201",
+    "cveId": "CVE-2026-101201",
+    "framework": "qt",
+    "severity": "medium",
+    "summary": "Out-of-bounds read in JSON document parsing (Qt Core / Qt5Compat)",
+    "affectedVersionRange": ">= 5.0.0, < 6.8.9 || >= 6.9.0, < 6.11.3",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://www.qt.io/blog/security-advisory-cve-2026-101201",
+    "publishedAt": "2026-10-20"
+  },
+  {
+    "id": "qt:CVE-2026-105923",
+    "cveId": "CVE-2026-105923",
+    "framework": "qt",
+    "severity": "medium",
+    "summary": "Null-pointer dereference in QTriangulator reachable through VectorImage SVG loading",
+    "affectedVersionRange": ">= 6.8.0, < 6.8.9 || >= 6.9.0, < 6.11.3",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://www.qt.io/blog/security-advisory-cve-2026-105923",
+    "publishedAt": "2026-10-21"
+  },
+  {
+    "id": "qt:CVE-2026-96432",
+    "cveId": "CVE-2026-96432",
+    "framework": "qt",
+    "severity": "low",
+    "summary": "Null pointer dereference in QNetworkAccessManager that can crash the client",
+    "affectedVersionRange": ">= 6.8.0, < 6.8.10 || >= 6.9.0, < 6.11.3",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://www.qt.io/blog/security-advisory-cve-2026-96432",
+    "publishedAt": "2026-10-21"
+  },
+  {
+    "id": "qt:CVE-2026-95620",
+    "cveId": "CVE-2026-95620",
+    "framework": "qt",
+    "severity": "low",
+    "summary": "Use-after-free in QNetworkAccessManager HTTP/2 support",
+    "affectedVersionRange": ">= 6.9.0, < 6.11.3",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://www.qt.io/blog/security-advisory-cve-2026-95620",
+    "publishedAt": "2026-10-23"
+  },
+  {
+    "id": "qt:CVE-2026-111497",
+    "cveId": "CVE-2026-111497",
+    "framework": "qt",
+    "severity": "critical",
+    "summary": "Brotli decoder buffer overflow in bundled Chromium sources used by Qt WebEngine",
+    "affectedVersionRange": ">= 6.8.0, < 6.8.10 || >= 6.9.0, <= 6.11.3",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://www.qt.io/blog/security-advisory-cve-2026-111497-qt-webengine",
+    "publishedAt": "2026-11-26"
+  },
+  {
+    "id": "qt:CVE-2026-123706",
+    "cveId": "CVE-2026-123706",
+    "framework": "qt",
+    "severity": "low",
+    "summary": "Out-of-bounds write in Qt Quick VectorImage on GPUs without 32-bit index buffers",
+    "affectedVersionRange": ">= 6.8.0, < 6.8.10 || >= 6.9.0, < 6.12.1",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://www.qt.io/blog/security-advisory-cve-2026-123706-qt",
+    "publishedAt": "2026-11-27"
   }
 ]
