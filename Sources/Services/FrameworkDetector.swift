@@ -245,10 +245,7 @@ struct FrameworkDetector {
                 self.infoPlist = nil
             }
 
-            if let bundle = Bundle(url: appURL), let exe = bundle.executableURL,
-               FileManager.default.fileExists(atPath: exe.path) {
-                self.executableURL = exe
-            } else if let exeName = infoPlist?["CFBundleExecutable"] as? String {
+            if let exeName = infoPlist?["CFBundleExecutable"] as? String {
                 let url = contents.appendingPathComponent("MacOS").appendingPathComponent(exeName)
                 self.executableURL = FileManager.default.fileExists(atPath: url.path) ? url : nil
             } else {
@@ -262,21 +259,6 @@ struct FrameworkDetector {
 
 enum LinkedLibraryProbe {
     static func otoolLibraries(at executableURL: URL) -> String {
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/bin/otool")
-        process.arguments = ["-L", executableURL.path]
-
-        let pipe = Pipe()
-        process.standardOutput = pipe
-        process.standardError = Pipe()
-
-        do {
-            try process.run()
-            process.waitUntilExit()
-            let data = pipe.fileHandleForReading.readDataToEndOfFile()
-            return String(data: data, encoding: .utf8) ?? ""
-        } catch {
-            return ""
-        }
+        MachOReader.imageInfo(at: executableURL).linkedLibraries
     }
 }
