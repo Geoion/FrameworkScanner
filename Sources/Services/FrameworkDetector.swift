@@ -7,198 +7,261 @@ struct FrameworkDetector {
     }
 
     static func detectAll(at appURL: URL) -> [FrameworkType] {
-        let frameworksDir = appURL
-            .appendingPathComponent("Contents")
-            .appendingPathComponent("Frameworks")
-        let resourcesDir = appURL
-            .appendingPathComponent("Contents")
-            .appendingPathComponent("Resources")
-        let contentsDir = appURL.appendingPathComponent("Contents")
-
-        let fm = FileManager.default
-
-        let frameworkNames = (try? fm.contentsOfDirectory(atPath: frameworksDir.path)) ?? []
-        let resourceNames = (try? fm.contentsOfDirectory(atPath: resourcesDir.path)) ?? []
+        let context = BundleContext(appURL: appURL)
         var detected: [FrameworkType] = []
+        var suppressed = Set<FrameworkType>()
+        var matchedTypes = Set<FrameworkType>()
 
         func append(_ framework: FrameworkType) {
-            if !detected.contains(framework) {
-                detected.append(framework)
+            guard !suppressed.contains(framework), !matchedTypes.contains(framework) else { return }
+            matchedTypes.insert(framework)
+            detected.append(framework)
+        }
+
+        var linkedOutput: String?
+
+        func ensureLinkedOutput() -> String {
+            if let linkedOutput { return linkedOutput }
+            guard let exe = context.executableURL else {
+                linkedOutput = ""
+                return ""
+            }
+            let output = LinkedLibraryProbe.otoolLibraries(at: exe)
+            linkedOutput = output
+            return output
+        }
+
+        // Pass 1: cheap bundle / resource / linked-library signals only.
+        for rule in FrameworkSignatures.orderedRules {
+            if matchesCheap(rule: rule, context: context, linkedOutput: ensureLinkedOutput) {
+                append(rule.type)
+                for s in rule.suppresses { suppressed.insert(s) }
             }
         }
 
-        // Electron: Electron Framework.framework
-        if frameworkNames.contains(where: { $0.hasPrefix("Electron") && $0.hasSuffix(".framework") }) {
-            append(.electron)
+        // Pass 2: binary fingerprints only when no exclusive bundle hit.
+        // CEF alone is NOT exclusive — Deno/Electrobun CEF backends must still be disambiguated.
+        // Markers are checked in rule priority order; the scanner stops after the first hit
+        // so large Rust binaries (e.g. Zed) do not need a full multi-marker pass.
+        let hasExclusive = detected.contains(where: { $0.isExclusiveBundleHit })
+        if !hasExclusive, let exe = context.executableURL {
+            let pendingRules = FrameworkSignatures.orderedRules.filter {
+                !matchedTypes.contains($0.type) && !$0.binaryMarkers.isEmpty
+            }
+            let prioritizedMarkers = pendingRules.flatMap { rule in
+                rule.binaryMarkers.map { ($0, rule.type) }
+            }
+            if let hitType = BinaryFingerprintScanner.firstMatchingType(
+                prioritizedMarkers: prioritizedMarkers,
+                executableURL: exe
+            ), let rule = pendingRules.first(where: { $0.type == hitType }) {
+                append(rule.type)
+                for s in rule.suppresses { suppressed.insert(s) }
+            }
         }
 
-        // CEF: Chromium Embedded Framework
-        if frameworkNames.contains("Chromium Embedded Framework.framework") {
-            append(.cef)
-        }
+        detected.removeAll { suppressed.contains($0) }
 
-        // Flutter: FlutterMacOS.framework
-        if frameworkNames.contains("FlutterMacOS.framework") ||
-           frameworkNames.contains("App.framework") && frameworkNames.contains("FlutterMacOS.framework") {
-            append(.flutter)
-        }
+        // Re-order by signature priority so binary hits (e.g. Deno) still beat CEF.
+        let priority = Dictionary(
+            uniqueKeysWithValues: FrameworkSignatures.orderedRules.enumerated().map {
+                ($0.element.type, $0.offset)
+            }
+        )
+        detected.sort { (priority[$0] ?? Int.max) < (priority[$1] ?? Int.max) }
 
-        // Qt: QtCore, QtWidgets, etc.
-        if frameworkNames.contains(where: { $0.hasPrefix("Qt") && $0.hasSuffix(".framework") }) {
-            append(.qt)
-        }
-
-        // Unity: UnityPlayer or Data/Managed
-        let dataDir = contentsDir.appendingPathComponent("Data")
-        let managedDir = dataDir.appendingPathComponent("Managed")
-        if frameworkNames.contains(where: { $0.contains("UnityPlayer") }) ||
-           fm.fileExists(atPath: managedDir.path) {
-            append(.unity)
-        }
-
-        // Unreal Engine
-        if frameworkNames.contains(where: { $0.contains("UE4") || $0.contains("UnrealEngine") }) {
-            append(.unreal)
-        }
-
-        // .NET / MAUI / Mono
-        if frameworkNames.contains(where: { $0.contains("Mono") || $0.contains("dotnet") }) ||
-           resourceNames.contains(where: { $0.hasSuffix(".dll") }) {
-            append(.dotNet)
-        }
-
-        // Java/JVM: .jar files or libjvm
-        if resourceNames.contains(where: { $0.hasSuffix(".jar") }) ||
-           frameworkNames.contains(where: { $0.contains("libjvm") }) ||
-           hasJavaIndicators(contentsDir: contentsDir) {
-            append(.javaJVM)
-        }
-
-        // React Native macOS: RCTBridge or ReactCommon framework
-        if frameworkNames.contains(where: { $0.contains("React") || $0.contains("RCT") }) ||
-           resourceNames.contains(where: { $0 == "main.jsbundle" || $0.hasSuffix(".jsbundle") }) {
-            append(.reactNative)
-        }
-
-        // Capacitor: capacitor.config.json or @capacitor in resources
-        if resourceNames.contains("capacitor.config.json") ||
-           resourceNames.contains(where: { $0.contains("capacitor") }) {
-            append(.capacitor)
-        }
-
-        // Python (PyInstaller): _MEIPASS marker or pyinstaller bootloader
-        if isPythonApp(contentsDir: contentsDir, resourceNames: resourceNames) {
-            append(.python)
-        }
-
-        // Go / Wails: wails.json or specific Go runtime indicators
-        if isGoWailsApp(contentsDir: contentsDir, resourceNames: resourceNames, frameworkNames: frameworkNames) {
-            append(.go)
-        }
-
-        // Tauri: small app with WebKit usage but no Electron
-        if isTauri(frameworkNames: frameworkNames, appURL: appURL) {
-            append(.tauri)
-        }
-
-        // Catalyst / UIKit
-        if let plist = readInfoPlist(at: appURL) {
+        if let plist = context.infoPlist {
             if plist["LSRequiresIPhoneOS"] as? Bool == true ||
                plist["UIRequiredDeviceCapabilities"] != nil {
                 append(.catalyst)
             }
         }
 
-        // SwiftUI detection via linked frameworks in binary
-        if hasSwiftUIReference(at: appURL) {
+        if hasSwiftUI(context: context, linkedOutput: ensureLinkedOutput) {
             append(.swiftUI)
         }
 
         if detected.isEmpty {
-            detected.append(.appKit)
+            if hasWebKitLinkage(context: context, linkedOutput: ensureLinkedOutput) {
+                append(.systemWebView)
+            } else {
+                append(.appKit)
+            }
         }
 
         return detected
     }
 
-    // MARK: - Helpers
+    // MARK: - Cheap matching (no strings)
 
-    private static func readInfoPlist(at appURL: URL) -> [String: Any]? {
-        let plistURL = appURL
-            .appendingPathComponent("Contents")
-            .appendingPathComponent("Info.plist")
-        guard let data = try? Data(contentsOf: plistURL),
-              let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] else {
-            return nil
-        }
-        return plist
-    }
-
-    private static func hasJavaIndicators(contentsDir: URL) -> Bool {
-        let javaDir = contentsDir.appendingPathComponent("Java")
-        return FileManager.default.fileExists(atPath: javaDir.path)
-    }
-
-    private static func isPythonApp(contentsDir: URL, resourceNames: [String]) -> Bool {
-        let fm = FileManager.default
-        // PyInstaller 打包特征：_MEIPASS 目录或 base_library.zip
-        let macOSDir = contentsDir.appendingPathComponent("MacOS")
-        let macOSFiles = (try? fm.contentsOfDirectory(atPath: macOSDir.path)) ?? []
-        if macOSFiles.contains("base_library.zip") ||
-           macOSFiles.contains(where: { $0.hasSuffix(".pkg") && $0.contains("python") }) {
+    private static func matchesCheap(
+        rule: FrameworkSignatures.Rule,
+        context: BundleContext,
+        linkedOutput: () -> String
+    ) -> Bool {
+        if !rule.bundleArtifacts.isEmpty,
+           matchBundleArtifacts(rule.bundleArtifacts, in: context.frameworkNames) {
             return true
         }
-        // Python.framework 内嵌
-        let frameworksDir = contentsDir.appendingPathComponent("Frameworks")
-        let frameworkNames = (try? fm.contentsOfDirectory(atPath: frameworksDir.path)) ?? []
-        if frameworkNames.contains(where: { $0.hasPrefix("Python") && $0.hasSuffix(".framework") }) {
+
+        if rule.type == .unity {
+            let managed = context.contentsDir.appendingPathComponent("Data/Managed")
+            if FileManager.default.fileExists(atPath: managed.path) {
+                return true
+            }
+        }
+
+        if rule.type == .javaJVM {
+            let javaDir = context.contentsDir.appendingPathComponent("Java")
+            if FileManager.default.fileExists(atPath: javaDir.path) {
+                return true
+            }
+        }
+
+        if !rule.resourceMarkers.isEmpty,
+           matchResourceMarkers(rule.resourceMarkers, context: context) {
             return true
         }
-        return resourceNames.contains(where: { $0.hasSuffix(".pyc") || $0 == "python3" })
+
+        if !rule.linkedLibraries.isEmpty {
+            let linked = linkedOutput()
+            if rule.linkedLibraries.contains(where: { linked.localizedCaseInsensitiveContains($0) }) {
+                return true
+            }
+        }
+
+        return false
     }
 
-    private static func isGoWailsApp(contentsDir: URL, resourceNames: [String], frameworkNames: [String]) -> Bool {
-        let fm = FileManager.default
-        // Wails 特征：wails.json 或 frontend 目录下的 index.html
-        if resourceNames.contains("wails.json") { return true }
-        let macOSDir = contentsDir.appendingPathComponent("MacOS")
-        let macOSFiles = (try? fm.contentsOfDirectory(atPath: macOSDir.path)) ?? []
-        // Go 二进制通常无外部依赖，但 Wails 会有 WebKit 且含 wails 相关文件
-        if frameworkNames.contains(where: { $0.contains("WebKit") }) &&
-           (resourceNames.contains(where: { $0.contains("wails") }) ||
-            macOSFiles.contains(where: { $0.contains("wails") })) {
-            return true
+    private static func matchBundleArtifacts(
+        _ artifacts: [FrameworkSignatures.BundleArtifact],
+        in frameworkNames: [String]
+    ) -> Bool {
+        for artifact in artifacts {
+            switch artifact {
+            case .exact(let name):
+                if frameworkNames.contains(name) { return true }
+            case .prefix(let prefix):
+                if frameworkNames.contains(where: {
+                    $0.hasPrefix(prefix) && $0.hasSuffix(".framework")
+                }) { return true }
+            case .contains(let fragment):
+                if frameworkNames.contains(where: {
+                    $0.localizedCaseInsensitiveContains(fragment)
+                }) { return true }
+            }
         }
         return false
     }
 
-    private static func isTauri(frameworkNames: [String], appURL: URL) -> Bool {
-        let hasWebKit = frameworkNames.contains(where: { $0.contains("WebKit") })
-        if !hasWebKit { return false }
-
-        let tauriIndicators = ["_lib_tauri", "tauri"]
-        let resourcesDir = appURL
-            .appendingPathComponent("Contents")
-            .appendingPathComponent("Resources")
-        let resourceNames = (try? FileManager.default.contentsOfDirectory(atPath: resourcesDir.path)) ?? []
-
-        return resourceNames.contains(where: { name in
-            tauriIndicators.contains(where: { name.lowercased().contains($0) })
-        })
+    private static func matchResourceMarkers(
+        _ markers: [FrameworkSignatures.ResourceMarker],
+        context: BundleContext
+    ) -> Bool {
+        for marker in markers {
+            switch marker {
+            case .exact(let name):
+                if context.resourceNames.contains(name) { return true }
+            case .suffix(let suffix):
+                if context.resourceNames.contains(where: { $0.hasSuffix(suffix) }) { return true }
+            case .prefix(let prefix):
+                if context.resourceNames.contains(where: { $0.hasPrefix(prefix) }) { return true }
+            case .contains(let fragment):
+                if context.resourceNames.contains(where: {
+                    $0.localizedCaseInsensitiveContains(fragment)
+                }) { return true }
+            case .macOSExact(let name):
+                if context.macOSNames.contains(name) { return true }
+            case .macOSSuffix(let suffix):
+                if context.macOSNames.contains(where: { $0.hasSuffix(suffix) }) { return true }
+            case .macOSPrefix(let prefix):
+                if context.macOSNames.contains(where: { $0.hasPrefix(prefix) }) { return true }
+            case .macOSContains(let fragment):
+                if context.macOSNames.contains(where: {
+                    $0.localizedCaseInsensitiveContains(fragment)
+                }) { return true }
+            case .anyContains(let fragment):
+                if context.resourceNames.contains(where: {
+                    $0.localizedCaseInsensitiveContains(fragment)
+                }) || context.macOSNames.contains(where: {
+                    $0.localizedCaseInsensitiveContains(fragment)
+                }) || context.frameworkNames.contains(where: {
+                    $0.localizedCaseInsensitiveContains(fragment)
+                }) {
+                    return true
+                }
+            }
+        }
+        return false
     }
 
-    private static func hasSwiftUIReference(at appURL: URL) -> Bool {
-        let frameworksDir = appURL
-            .appendingPathComponent("Contents")
-            .appendingPathComponent("Frameworks")
-        let names = (try? FileManager.default.contentsOfDirectory(atPath: frameworksDir.path)) ?? []
+    // MARK: - SwiftUI / WebKit
 
-        if names.contains(where: { $0.contains("SwiftUI") }) {
+    private static func hasSwiftUI(context: BundleContext, linkedOutput: () -> String) -> Bool {
+        if context.frameworkNames.contains(where: { $0.contains("SwiftUI") }) {
             return true
         }
+        return linkedOutput().contains("SwiftUI")
+    }
 
-        // Check the binary for SwiftUI linkage using otool
-        guard let executableURL = Bundle(url: appURL)?.executableURL else { return false }
+    private static func hasWebKitLinkage(context: BundleContext, linkedOutput: () -> String) -> Bool {
+        if context.frameworkNames.contains(where: { $0.contains("WebKit") }) {
+            return true
+        }
+        return linkedOutput().localizedCaseInsensitiveContains("WebKit")
+    }
+
+    // MARK: - Bundle context
+
+    struct BundleContext {
+        let appURL: URL
+        let contentsDir: URL
+        let frameworkNames: [String]
+        let resourceNames: [String]
+        let macOSNames: [String]
+        let infoPlist: [String: Any]?
+        let executableURL: URL?
+
+        init(appURL: URL) {
+            self.appURL = appURL
+            let contents = appURL.appendingPathComponent("Contents")
+            self.contentsDir = contents
+            let fm = FileManager.default
+            self.frameworkNames = (try? fm.contentsOfDirectory(
+                atPath: contents.appendingPathComponent("Frameworks").path
+            )) ?? []
+            self.resourceNames = (try? fm.contentsOfDirectory(
+                atPath: contents.appendingPathComponent("Resources").path
+            )) ?? []
+            self.macOSNames = (try? fm.contentsOfDirectory(
+                atPath: contents.appendingPathComponent("MacOS").path
+            )) ?? []
+
+            let plistURL = contents.appendingPathComponent("Info.plist")
+            if let data = try? Data(contentsOf: plistURL),
+               let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] {
+                self.infoPlist = plist
+            } else {
+                self.infoPlist = nil
+            }
+
+            if let bundle = Bundle(url: appURL), let exe = bundle.executableURL,
+               FileManager.default.fileExists(atPath: exe.path) {
+                self.executableURL = exe
+            } else if let exeName = infoPlist?["CFBundleExecutable"] as? String {
+                let url = contents.appendingPathComponent("MacOS").appendingPathComponent(exeName)
+                self.executableURL = FileManager.default.fileExists(atPath: url.path) ? url : nil
+            } else {
+                self.executableURL = nil
+            }
+        }
+    }
+}
+
+// MARK: - Linked library probe
+
+enum LinkedLibraryProbe {
+    static func otoolLibraries(at executableURL: URL) -> String {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/otool")
         process.arguments = ["-L", executableURL.path]
@@ -211,10 +274,9 @@ struct FrameworkDetector {
             try process.run()
             process.waitUntilExit()
             let data = pipe.fileHandleForReading.readDataToEndOfFile()
-            let output = String(data: data, encoding: .utf8) ?? ""
-            return output.contains("SwiftUI")
+            return String(data: data, encoding: .utf8) ?? ""
         } catch {
-            return false
+            return ""
         }
     }
 }

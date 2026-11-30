@@ -163,22 +163,38 @@ struct ChartsWindowView: View {
 
     private func barColor(for type: FrameworkType) -> Color {
         switch type {
+        case .electrobun: return Color(red: 0.95, green: 0.55, blue: 0.20)
+        case .deno: return Color(red: 0.10, green: 0.70, blue: 0.55)
         case .electron: return .orange
-        case .swiftUI: return .blue
-        case .appKit: return .indigo
-        case .catalyst: return .purple
-        case .qt: return .green
-        case .flutter: return .cyan
-        case .tauri: return .teal
-        case .javaJVM: return .brown
+        case .nwjs: return Color(red: 0.20, green: 0.55, blue: 0.35)
+        case .ultralight: return Color(red: 0.75, green: 0.85, blue: 0.95)
+        case .sciter: return Color(red: 0.55, green: 0.35, blue: 0.15)
         case .cef: return .yellow
-        case .dotNet: return .pink
+        case .flutter: return .cyan
+        case .qt: return .green
         case .unity: return .gray
         case .unreal: return .red
-        case .python: return .mint
-        case .go: return Color(red: 0.0, green: 0.68, blue: 0.94)
+        case .godot: return Color(red: 0.25, green: 0.45, blue: 0.75)
+        case .valdi: return Color(red: 0.95, green: 0.75, blue: 0.10)
+        case .avalonia: return Color(red: 0.65, green: 0.30, blue: 0.70)
+        case .photino: return Color(red: 0.40, green: 0.65, blue: 0.90)
+        case .maui: return Color(red: 0.35, green: 0.20, blue: 0.65)
+        case .compose: return Color(red: 0.25, green: 0.70, blue: 0.45)
+        case .dotNet: return .pink
+        case .javaJVM: return .brown
         case .reactNative: return Color(red: 0.35, green: 0.78, blue: 0.98)
         case .capacitor: return Color(red: 0.22, green: 0.60, blue: 0.86)
+        case .neutralino: return Color(red: 0.90, green: 0.40, blue: 0.35)
+        case .slint: return Color(red: 0.15, green: 0.55, blue: 0.85)
+        case .egui: return Color(red: 0.85, green: 0.45, blue: 0.55)
+        case .gpui: return Color(red: 0.45, green: 0.55, blue: 0.95)
+        case .python: return .mint
+        case .go: return Color(red: 0.0, green: 0.68, blue: 0.94)
+        case .tauri: return .teal
+        case .catalyst: return .purple
+        case .swiftUI: return .blue
+        case .systemWebView: return Color(red: 0.30, green: 0.50, blue: 0.80)
+        case .appKit: return .indigo
         case .unknown: return .secondary
         }
     }

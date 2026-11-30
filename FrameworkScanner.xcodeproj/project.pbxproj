@@ -34,18 +34,32 @@
 		BD363C64C536629423389DFE /* electron.json in Resources */ = {isa = PBXBuildFile; fileRef = C20FCDFE2F2EF28395F40D89 /* electron.json */; };
 		C60B4C8C2D777AC654123FA8 /* 2025-09.json in Resources */ = {isa = PBXBuildFile; fileRef = 04CBAC5F16395BDDB52DF55B /* 2025-09.json */; };
 		CA9EDBD3C72F93CB020A8845 /* 2023-11.json in Resources */ = {isa = PBXBuildFile; fileRef = 444696F487DB29A315E0099F /* 2023-11.json */; };
+		CAFB0591D8CA20AC4DAE0353 /* FrameworkDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDED94D8A1F0A8DB920810E3 /* FrameworkDetectorTests.swift */; };
+		CFE2F7B6EE99D7AACF7AF59F /* FrameworkSignatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC2B42BCF4A67542CFED1F9 /* FrameworkSignatures.swift */; };
 		D66319EE0E856890231ADD64 /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D5850A5A0DA0327E59573DB /* ExportService.swift */; };
 		E70BDD5FA71D811BF6E7AD6B /* ScannerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC34D9B83B8C36F05D47BB61 /* ScannerViewModel.swift */; };
 		EB5785C39CFD47D0F562A993 /* 2023-08.json in Resources */ = {isa = PBXBuildFile; fileRef = E1414E0D0195546894CFA567 /* 2023-08.json */; };
 		ED448E5FE1D069F601DC6092 /* FrameworkDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F57B6D8CC1DC6976FFFEFF /* FrameworkDetector.swift */; };
 		EE2F76E7F7D2987A010439DE /* FilterToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8220A9E8F7F05379C379AB2F /* FilterToolbar.swift */; };
+		EF5030E3F8A277E14F392314 /* FixtureAppFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD8752E639558FB139BACD9 /* FixtureAppFactory.swift */; };
 		F3E68C45347C1B7CFE7146C5 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = F9095B28D540388DEF87058B /* Localizable.strings */; };
+		F3F9639D99BC3937E73849E5 /* BinaryFingerprintScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A601D442798FFB173DE66E5A /* BinaryFingerprintScanner.swift */; };
 		F6BA993853052E6A238C8F67 /* UpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C8B83414B4F270FA5F9A0B1 /* UpdateService.swift */; };
 		F78DAE240CE02BCFB20AC78D /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081B807E7420BE7684ED4A8F /* AppState.swift */; };
 		FA75B668A2FF4F78878898A8 /* EmbeddedFrameworkScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = D30BC90142E03E564FC7513C /* EmbeddedFrameworkScanner.swift */; };
 		FEB0061D521B8DAF8AF9C742 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B59A7F75665038124809695 /* SettingsView.swift */; };
 		FEC10A276185B62ED021AC5C /* FrameworkScannerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4227271DFC20A9ABDDA96FFC /* FrameworkScannerApp.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5A995242901FCCDDEFD8B2F3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6BA130AA7E08F85E3D631FFF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AE19F1E3BB2A940C3D946B51;
+			remoteInfo = FrameworkScanner;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		026DDF25B8B8EA29FD4C3293 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -74,11 +88,13 @@
 		7FCE4BE74E9979A9408C294C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8220A9E8F7F05379C379AB2F /* FilterToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterToolbar.swift; sourceTree = "<group>"; };
 		8B2740B7249B0F125927DDFE /* FrameworkScanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FrameworkScanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8DC2B42BCF4A67542CFED1F9 /* FrameworkSignatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameworkSignatures.swift; sourceTree = "<group>"; };
 		93E9F6CBCF2D982BC6A5A1B4 /* AppRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRowView.swift; sourceTree = "<group>"; };
 		975D797325DEE497B9591ED1 /* StatsBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsBarView.swift; sourceTree = "<group>"; };
 		9A0BB2016993DD56CF5BC55B /* qt.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = qt.json; sourceTree = "<group>"; };
 		9D2A33B6EDF76F7AE65C00DB /* AppScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppScanner.swift; sourceTree = "<group>"; };
 		A32489349256EC1794FF1629 /* cef.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = cef.json; sourceTree = "<group>"; };
+		A601D442798FFB173DE66E5A /* BinaryFingerprintScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinaryFingerprintScanner.swift; sourceTree = "<group>"; };
 		B33144B83F8675BF71CD378E /* ChartsWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartsWindowView.swift; sourceTree = "<group>"; };
 		B4110FE665F0C65E67B5B2F7 /* SecurityAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityAnalyzer.swift; sourceTree = "<group>"; };
 		B46FBD685922572B69B45D1D /* UpdateSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateSheet.swift; sourceTree = "<group>"; };
@@ -91,7 +107,10 @@
 		D30BC90142E03E564FC7513C /* EmbeddedFrameworkScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmbeddedFrameworkScanner.swift; sourceTree = "<group>"; };
 		D35178647FA55F5286751F9D /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		D7A5796593EBC5D586F467B8 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		DBD8752E639558FB139BACD9 /* FixtureAppFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FixtureAppFactory.swift; sourceTree = "<group>"; };
+		DDED94D8A1F0A8DB920810E3 /* FrameworkDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameworkDetectorTests.swift; sourceTree = "<group>"; };
 		E1414E0D0195546894CFA567 /* 2023-08.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "2023-08.json"; sourceTree = "<group>"; };
+		EA5B1BBDAE75247C75127853 /* FrameworkScannerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FrameworkScannerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EBB0AC9AC7EA01B1272C31BE /* 2024-07.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "2024-07.json"; sourceTree = "<group>"; };
 		FC34D9B83B8C36F05D47BB61 /* ScannerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -111,10 +130,12 @@
 			children = (
 				32718F7452F4E49893115495 /* AppDetailService.swift */,
 				9D2A33B6EDF76F7AE65C00DB /* AppScanner.swift */,
+				A601D442798FFB173DE66E5A /* BinaryFingerprintScanner.swift */,
 				62FB7B2F88E2D5056DBBA431 /* ElectronAnalyzer.swift */,
 				D30BC90142E03E564FC7513C /* EmbeddedFrameworkScanner.swift */,
 				6D5850A5A0DA0327E59573DB /* ExportService.swift */,
 				C9F57B6D8CC1DC6976FFFEFF /* FrameworkDetector.swift */,
+				8DC2B42BCF4A67542CFED1F9 /* FrameworkSignatures.swift */,
 				435E687DB839AC65E1EE32FD /* FrameworkVersionExtractor.swift */,
 				B4110FE665F0C65E67B5B2F7 /* SecurityAnalyzer.swift */,
 				4C8B83414B4F270FA5F9A0B1 /* UpdateService.swift */,
@@ -126,6 +147,7 @@
 			isa = PBXGroup;
 			children = (
 				8B2740B7249B0F125927DDFE /* FrameworkScanner.app */,
+				EA5B1BBDAE75247C75127853 /* FrameworkScannerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -182,11 +204,21 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		C3C6843AFDD6E2C6F03709C4 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				DBD8752E639558FB139BACD9 /* FixtureAppFactory.swift */,
+				DDED94D8A1F0A8DB920810E3 /* FrameworkDetectorTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
 		E223DE6D825A7D7A4DB59B17 = {
 			isa = PBXGroup;
 			children = (
 				66EAC95B1D4DFA3EF3AEE944 /* Resources */,
 				EF0D84E875C80C892E700857 /* Sources */,
+				C3C6843AFDD6E2C6F03709C4 /* Tests */,
 				2437FF9035C150E4FA528B88 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -243,6 +275,24 @@
 			productReference = 8B2740B7249B0F125927DDFE /* FrameworkScanner.app */;
 			productType = "com.apple.product-type.application";
 		};
+		BADF70D123E7D0A39A162FAE /* FrameworkScannerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E56BA0F5FE03EF3B3CE97AEC /* Build configuration list for PBXNativeTarget "FrameworkScannerTests" */;
+			buildPhases = (
+				FB5F59ACC06B4BB671CB1A59 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5DFEFDCDC9A5AC55A2B3748A /* PBXTargetDependency */,
+			);
+			name = FrameworkScannerTests;
+			packageProductDependencies = (
+			);
+			productName = FrameworkScannerTests;
+			productReference = EA5B1BBDAE75247C75127853 /* FrameworkScannerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -250,9 +300,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					AE19F1E3BB2A940C3D946B51 = {
+						DevelopmentTeam = WSGQ32FL62;
+					};
+					BADF70D123E7D0A39A162FAE = {
 						DevelopmentTeam = WSGQ32FL62;
 					};
 				};
@@ -279,6 +332,7 @@
 			projectRoot = "";
 			targets = (
 				AE19F1E3BB2A940C3D946B51 /* FrameworkScanner */,
+				BADF70D123E7D0A39A162FAE /* FrameworkScannerTests */,
 			);
 		};
 /* End PBXProject section */
@@ -317,6 +371,7 @@
 				881DB9D51D11878D399148E4 /* AppScanner.swift in Sources */,
 				F78DAE240CE02BCFB20AC78D /* AppState.swift in Sources */,
 				8D40EBAAE53F7B644E6D0790 /* ArchitectureDetector.swift in Sources */,
+				F3F9639D99BC3937E73849E5 /* BinaryFingerprintScanner.swift in Sources */,
 				183B10DC466E4A903517C726 /* BookmarkManager.swift in Sources */,
 				0B3351D0107744ED588A88E5 /* ChartsWindowView.swift in Sources */,
 				319CC8E4E901481189D7B11C /* ContentView.swift in Sources */,
@@ -327,6 +382,7 @@
 				EE2F76E7F7D2987A010439DE /* FilterToolbar.swift in Sources */,
 				ED448E5FE1D069F601DC6092 /* FrameworkDetector.swift in Sources */,
 				FEC10A276185B62ED021AC5C /* FrameworkScannerApp.swift in Sources */,
+				CFE2F7B6EE99D7AACF7AF59F /* FrameworkSignatures.swift in Sources */,
 				36EEC6C93FF97C18901DFEA8 /* FrameworkType.swift in Sources */,
 				2E2FFC18035F5988B3D6CE93 /* FrameworkVersionExtractor.swift in Sources */,
 				E70BDD5FA71D811BF6E7AD6B /* ScannerViewModel.swift in Sources */,
@@ -339,7 +395,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FB5F59ACC06B4BB671CB1A59 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF5030E3F8A277E14F392314 /* FixtureAppFactory.swift in Sources */,
+				CAFB0591D8CA20AC4DAE0353 /* FrameworkDetectorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5DFEFDCDC9A5AC55A2B3748A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AE19F1E3BB2A940C3D946B51 /* FrameworkScanner */;
+			targetProxy = 5A995242901FCCDDEFD8B2F3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		F9095B28D540388DEF87058B /* Localizable.strings */ = {
@@ -382,6 +455,25 @@
 				PRODUCT_NAME = FrameworkScanner;
 				SDKROOT = macosx;
 				SKIP_INSTALL = NO;
+			};
+			name = Release;
+		};
+		5819520F3AE277A919565A98 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.eskiyin.FrameworkScannerTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FrameworkScanner.app/Contents/MacOS/FrameworkScanner";
 			};
 			name = Release;
 		};
@@ -462,6 +554,25 @@
 				PRODUCT_NAME = FrameworkScanner;
 				SDKROOT = macosx;
 				SKIP_INSTALL = NO;
+			};
+			name = Debug;
+		};
+		9073BC7161F0B5A3144CC951 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.eskiyin.FrameworkScannerTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FrameworkScanner.app/Contents/MacOS/FrameworkScanner";
 			};
 			name = Debug;
 		};
@@ -546,6 +657,15 @@
 			buildConfigurations = (
 				E19FEB68D0F947513CC0946A /* Debug */,
 				6FDE54034E51CD8FD6D79546 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E56BA0F5FE03EF3B3CE97AEC /* Build configuration list for PBXNativeTarget "FrameworkScannerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9073BC7161F0B5A3144CC951 /* Debug */,
+				5819520F3AE277A919565A98 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
