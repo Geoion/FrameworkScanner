@@ -1,46 +1,41 @@
 import Foundation
 
 struct ArchitectureDetector {
+    private static let cpuTypeARM64: Int32 = 0x0100_000C
+    private static let cpuTypeX86_64: Int32 = 0x0100_0007
+
     static func detect(at appURL: URL) -> Architecture {
-        let executableName = Bundle(url: appURL)?.executableURL?.lastPathComponent
-            ?? appURL.deletingPathExtension().lastPathComponent
-        let executableURL = appURL
+        guard let executableURL = executableURL(for: appURL) else {
+            return .unknown
+        }
+
+        let cpuTypes = MachOReader.imageInfo(at: executableURL).cpuTypes
+        let hasArm = cpuTypes.contains(cpuTypeARM64)
+        let hasX86 = cpuTypes.contains(cpuTypeX86_64)
+
+        if hasArm && hasX86 {
+            return .universal
+        } else if hasArm {
+            return .arm64
+        } else if hasX86 {
+            return .x86_64
+        }
+        return .unknown
+    }
+
+    private static func executableURL(for appURL: URL) -> URL? {
+        let plistURL = appURL
+            .appendingPathComponent("Contents")
+            .appendingPathComponent("Info.plist")
+        guard let data = try? Data(contentsOf: plistURL),
+              let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
+              let exeName = plist["CFBundleExecutable"] as? String else {
+            return nil
+        }
+        let url = appURL
             .appendingPathComponent("Contents")
             .appendingPathComponent("MacOS")
-            .appendingPathComponent(executableName)
-
-        guard FileManager.default.fileExists(atPath: executableURL.path) else {
-            return .unknown
-        }
-
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/bin/file")
-        process.arguments = [executableURL.path]
-
-        let pipe = Pipe()
-        process.standardOutput = pipe
-        process.standardError = Pipe()
-
-        do {
-            try process.run()
-            process.waitUntilExit()
-
-            let data = pipe.fileHandleForReading.readDataToEndOfFile()
-            let output = String(data: data, encoding: .utf8) ?? ""
-
-            let hasArm = output.contains("arm64")
-            let hasX86 = output.contains("x86_64")
-
-            if hasArm && hasX86 {
-                return .universal
-            } else if hasArm {
-                return .arm64
-            } else if hasX86 {
-                return .x86_64
-            }
-            return .unknown
-        } catch {
-            return .unknown
-        }
+            .appendingPathComponent(exeName)
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
     }
 }
