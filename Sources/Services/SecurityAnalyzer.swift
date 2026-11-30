@@ -64,13 +64,13 @@ struct SecurityDataStatus: Equatable {
 
 struct SecurityAnalyzer {
     // SECURITY_RULES_METADATA_START
-    private static let securityRulesVersion = "2026.08.28"
-    private static let securityRulesLastReviewedAt = "2026-08-28"
+    private static let securityRulesVersion = "2026.11.30"
+    private static let securityRulesLastReviewedAt = "2026-11-30"
     private static let securityRulesReminderThresholdDays = 30
     // SECURITY_RULES_METADATA_END
 
     // 已知安全的最低 Electron 主版本（由 scripts/update_security_rules.sh 根据 CVE 数据自动计算）
-    private static let minSafeElectronMajor = 43
+    private static let minSafeElectronMajor = 45
 
     // 从 Resources/CVE/*.json 加载所有框架的 CVE 数据
     // 注意：XcodeGen 以文件引用方式打包资源，构建产物中 CVE 的 JSON 会被平铺到
@@ -175,25 +175,45 @@ struct SecurityAnalyzer {
         return nil
     }
 
-    // 简单版本范围解析：检查 "< X.Y.Z" 格式
+    // 版本范围解析：检查 "< X.Y.Z" 格式（逗号分隔的多条支持线）
+    // Electron 风格（每个 major 一条）：只与同 major 的修复点比较；无对应线时，
+    // major 低于所列最高 major 视为受影响（EOL / 缺口版本）。
+    // Python/Qt 风格（同一 major 多条 minor 线）：按 major.minor 匹配支持线。
     private static func isVersionAffected(major: Int, minor: Int, patch: Int, rangeDescription: String) -> Bool {
-        let parts = rangeDescription.components(separatedBy: ", ")
-        for part in parts {
+        var limits: [(major: Int, minor: Int, patch: Int)] = []
+        for part in rangeDescription.components(separatedBy: ", ") {
             let trimmed = part.trimmingCharacters(in: .whitespaces)
-            if trimmed.hasPrefix("< ") {
-                let versionPart = String(trimmed.dropFirst(2))
-                let vComponents = versionPart.split(separator: ".").compactMap { Int($0) }
-                guard vComponents.count >= 1 else { continue }
-                let limitMajor = vComponents[0]
-                let limitMinor = vComponents.count > 1 ? vComponents[1] : 0
-                let limitPatch = vComponents.count > 2 ? vComponents[2] : 0
-
-                let current = major * 10000 + minor * 100 + patch
-                let limit = limitMajor * 10000 + limitMinor * 100 + limitPatch
-                if current < limit { return true }
-            }
+            guard trimmed.hasPrefix("< ") else { continue }
+            let versionPart = String(trimmed.dropFirst(2))
+            let vComponents = versionPart.split(separator: ".").compactMap { Int($0) }
+            guard let limitMajor = vComponents.first else { continue }
+            limits.append((
+                limitMajor,
+                vComponents.count > 1 ? vComponents[1] : 0,
+                vComponents.count > 2 ? vComponents[2] : 0
+            ))
         }
-        return false
+        guard !limits.isEmpty else { return false }
+
+        let uniqueMajors = Set(limits.map(\.major))
+        if uniqueMajors.count == limits.count {
+            // One bound per major (Electron-style support lines).
+            if let bound = limits.first(where: { $0.major == major }) {
+                if minor != bound.minor { return minor < bound.minor }
+                return patch < bound.patch
+            }
+            guard let maxMajor = limits.map(\.major).max() else { return false }
+            return major < maxMajor
+        }
+
+        // Multiple bounds share a major (Python/Qt-style major.minor lines).
+        if let bound = limits.first(where: { $0.major == major && $0.minor == minor }) {
+            return patch < bound.patch
+        }
+        guard let maxLine = limits.max(by: {
+            ($0.major, $0.minor) < ($1.major, $1.minor)
+        }) else { return false }
+        return (major, minor) < (maxLine.major, maxLine.minor)
     }
 
     private static func parseDate(_ value: String) -> Date? {
