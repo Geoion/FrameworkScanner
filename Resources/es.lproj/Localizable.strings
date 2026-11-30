@@ -47,6 +47,9 @@
 "Electron Disk" = "Disco Electron";
 
 /* Detail */
+"App Details" = "Detalles de la app";
+"Select an app from the list to view details." = "Selecciona una app de la lista para ver los detalles.";
+"Show in Finder" = "Mostrar en Finder";
 "No embedded frameworks" = "Sin frameworks integrados";
 
 /* Export */
