@@ -89,7 +89,7 @@ actor AppScanner {
         // 只更新图标和名称，current 保持上一次已完成的值
         onProgress(ScanProgress(current: currentBefore, total: total, currentAppName: name, currentAppIcon: icon))
 
-        let info = await self.extractAppInfo(from: url, isFromHomebrew: isFromHomebrew, isSystemApp: isSystemApp)
+        let info = await self.extractAppInfo(from: url, isFromHomebrew: isFromHomebrew, isSystemApp: isSystemApp, icon: icon)
         let currentAfter = await counter.increment()
 
         onProgress(ScanProgress(current: currentAfter, total: total, currentAppName: name, currentAppIcon: icon))
@@ -97,7 +97,7 @@ actor AppScanner {
         return info
     }
 
-    private func extractAppInfo(from appURL: URL, isFromHomebrew: Bool = false, isSystemApp: Bool = false) async -> AppInfo? {
+    private func extractAppInfo(from appURL: URL, isFromHomebrew: Bool = false, isSystemApp: Bool = false, icon: NSImage) async -> AppInfo? {
         let fm = FileManager.default
         let plistURL = appURL
             .appendingPathComponent("Contents")
@@ -115,10 +115,6 @@ actor AppScanner {
 
         let bundleID = (plist["CFBundleIdentifier"] as? String) ?? "unknown"
         let version = (plist["CFBundleShortVersionString"] as? String) ?? "–"
-
-        let icon = await MainActor.run {
-            NSWorkspace.shared.icon(forFile: appURL.path)
-        }
 
         let frameworkTypes = FrameworkDetector.detectAll(at: appURL)
         let frameworkType = frameworkTypes.first ?? .appKit
