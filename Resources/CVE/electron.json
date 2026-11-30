@@ -187,5 +187,131 @@
     "summary": "Use-after-free in powerMonitor module after native object is garbage-collected",
     "affectedVersionRange": "< 38.8.6, < 39.8.1, < 40.8.0, < 41.0.0",
     "recordedAt": "2026-08-28"
+  },
+  {
+    "id": "CVE-2026-102673",
+    "cveId": "CVE-2026-102673",
+    "framework": "electron",
+    "severity": "high",
+    "summary": "Sandboxed iframe popup opened via OpenURLFromTab does not inherit sandbox, gaining the embedder app's full origin",
+    "affectedVersionRange": "< 41.10.4, < 42.5.2, < 43.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-102674",
+    "cveId": "CVE-2026-102674",
+    "framework": "electron",
+    "severity": "high",
+    "summary": "Window opened from a sandboxed top-level document does not inherit sandbox restrictions",
+    "affectedVersionRange": "< 41.10.6, < 42.9.2, < 43.4.1, < 44.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-102675",
+    "cveId": "CVE-2026-102675",
+    "framework": "electron",
+    "severity": "high",
+    "summary": "registerFileProtocol / registerHttpProtocol custom scheme with supportFetchAPI on and corsEnabled off allows cross-origin reads (completes CVE-2026-70604)",
+    "affectedVersionRange": "< 41.10.6, < 42.9.2, < 43.4.1, < 44.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-102676",
+    "cveId": "CVE-2026-102676",
+    "framework": "electron",
+    "severity": "high",
+    "summary": "<webview> guest can enable nodeIntegrationInWorker for Web Workers while embedder has Node integration disabled",
+    "affectedVersionRange": "< 41.10.6, < 42.9.2, < 43.4.1, < 44.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-102677",
+    "cveId": "CVE-2026-102677",
+    "framework": "electron",
+    "severity": "high",
+    "summary": "Sandboxed preload code cache does not validate cache entry ownership; compromised renderer can inject code into preload context",
+    "affectedVersionRange": "< 42.10.0, < 43.5.0, < 44.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-102672",
+    "cveId": "CVE-2026-102672",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "macOS Squirrel.Mac ShipIt local race can redirect update writes to overwrite other application files",
+    "affectedVersionRange": "< 39.8.10, < 41.10.5, < 42.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-113796",
+    "cveId": "CVE-2026-113796",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "Pages opened via window.open are treated as app-initiated navigations, breaking SameSite=Strict cookie and Sec-Fetch-Site checks",
+    "affectedVersionRange": "< 42.11.3, < 43.7.0, < 44.3.0, < 45.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-113797",
+    "cveId": "CVE-2026-113797",
+    "framework": "electron",
+    "severity": "low",
+    "summary": "chrome.tabs.query returns url and title without tabs or host permissions",
+    "affectedVersionRange": "< 42.11.1, < 43.5.1, < 44.1.1, < 45.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-113798",
+    "cveId": "CVE-2026-113798",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "Cross-origin iframe pointerLock request callback receives top-level frame requestingUrl / isMainFrame",
+    "affectedVersionRange": "< 42.11.9, < 43.7.6, < 44.5.0, < 45.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-113800",
+    "cveId": "CVE-2026-113800",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "hid / usb permission check callback receives top-level origin instead of requesting frame",
+    "affectedVersionRange": "< 42.11.3, < 43.7.0, < 44.3.0, < 45.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-114121",
+    "cveId": "CVE-2026-114121",
+    "framework": "electron",
+    "severity": "medium",
+    "summary": "openExternal requestingUrl can point to a document other than the initiator",
+    "affectedVersionRange": "< 42.11.3, < 43.7.0, < 44.3.0, < 45.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-114122",
+    "cveId": "CVE-2026-114122",
+    "framework": "electron",
+    "severity": "low",
+    "summary": "beginFrameSubscription insufficiently validates GPU frame geometry, allowing main-process out-of-bounds read",
+    "affectedVersionRange": "< 42.11.6, < 43.7.3, < 44.4.3, < 45.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-114124",
+    "cveId": "CVE-2026-114124",
+    "framework": "electron",
+    "severity": "low",
+    "summary": "macOS offscreen rendering paint frames insufficiently validate geometry, allowing main-process out-of-bounds read",
+    "affectedVersionRange": "< 42.11.6, < 43.7.3, < 44.4.3, < 45.0.0",
+    "recordedAt": "2026-11-30"
+  },
+  {
+    "id": "CVE-2026-115570",
+    "cveId": "CVE-2026-115570",
+    "framework": "electron",
+    "severity": "high",
+    "summary": "Chromium networking / Node tls / https / fetch do not block compromised eMudhra intermediate certificates, allowing TLS server impersonation",
+    "affectedVersionRange": "< 42.11.16, < 43.8.1, < 44.9.1, < 45.0.0",
+    "recordedAt": "2026-11-30"
   }
 ]

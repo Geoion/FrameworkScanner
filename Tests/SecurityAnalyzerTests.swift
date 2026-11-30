@@ -78,8 +78,8 @@ final class SecurityAnalyzerTests: XCTestCase {
             version: [6, 7, 0], rangeDescription: range))
     }
 
-    func testLegacyMultipleUpperBoundsAreOR() {
-        // 旧 Qt 格式 "< 6.8.8, < 6.11.1"：6.9.0 命中第二个上界（兼容旧数据）
+    func testLegacyQtUpperBoundsUseSupportLines() {
+        // 旧 Qt 格式 "< 6.8.8, < 6.11.1"：按 major.minor 支持线，而非任意上界 OR
         let range = "< 6.8.8, < 6.11.1"
         XCTAssertTrue(SecurityAnalyzer.isVersionAffected(
             version: [6, 9, 0], rangeDescription: range))
@@ -87,6 +87,57 @@ final class SecurityAnalyzerTests: XCTestCase {
             version: [6, 8, 0], rangeDescription: range))
         XCTAssertFalse(SecurityAnalyzer.isVersionAffected(
             version: [6, 11, 1], rangeDescription: range))
+        XCTAssertFalse(SecurityAnalyzer.isVersionAffected(
+            version: [6, 8, 8], rangeDescription: range))
+    }
+
+    func testElectronSupportLinesDoNotBleedAcrossMajors() {
+        // Electron: "< 39.8.10, < 41.10.5, < 42.0.0" — 43+ 不得被更高 major 上界误伤
+        let range = "< 39.8.10, < 41.10.5, < 42.0.0"
+        XCTAssertTrue(SecurityAnalyzer.isVersionAffected(
+            version: [39, 8, 0], rangeDescription: range))
+        XCTAssertTrue(SecurityAnalyzer.isVersionAffected(
+            version: [40, 0, 0], rangeDescription: range)) // 缺口 major < max
+        XCTAssertFalse(SecurityAnalyzer.isVersionAffected(
+            version: [43, 0, 0], rangeDescription: range))
+        XCTAssertFalse(SecurityAnalyzer.isVersionAffected(
+            version: [42, 0, 0], rangeDescription: range))
+    }
+
+    func testElectronCVE2026115570SupportLines() {
+        let range = "< 42.11.16, < 43.8.1, < 44.9.1, < 45.0.0"
+        XCTAssertTrue(
+            SecurityAnalyzer.isVersionAffected(version: [43, 8, 0], rangeDescription: range),
+            "43.8.0 must hit fixed-in 43.8.1 line"
+        )
+        XCTAssertFalse(
+            SecurityAnalyzer.isVersionAffected(version: [43, 8, 13], rangeDescription: range)
+        )
+        XCTAssertFalse(
+            SecurityAnalyzer.isVersionAffected(version: [44, 11, 6], rangeDescription: range)
+        )
+        XCTAssertFalse(
+            SecurityAnalyzer.isVersionAffected(version: [45, 5, 0], rangeDescription: range)
+        )
+    }
+
+    func testElectronCVE2026115570AgainstShippedJSON() {
+        let hitsOld = SecurityAnalyzer.match(framework: "electron", version: "43.8.0", in: vulns)
+        XCTAssertTrue(hitsOld.contains { $0.cveId == "CVE-2026-115570" })
+
+        for safe in ["43.8.13", "44.11.6", "45.5.0"] {
+            let hits = SecurityAnalyzer.match(framework: "electron", version: safe, in: vulns)
+            XCTAssertFalse(
+                hits.contains { $0.cveId == "CVE-2026-115570" },
+                "\(safe) must not hit CVE-2026-115570, got \(hits.map(\.cveId))"
+            )
+        }
+    }
+
+    func testMinSafeElectronMajorIs45() {
+        let status = SecurityAnalyzer.securityDataStatus()
+        XCTAssertEqual(status.version, "2026.11.30")
+        XCTAssertEqual(status.lastReviewedAt, "2026-11-30")
     }
 
     // MARK: - Framework matching against shipped JSON

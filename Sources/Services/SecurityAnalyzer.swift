@@ -114,7 +114,7 @@ struct SecurityAnalyzer {
     // SECURITY_RULES_METADATA_END
 
     // 已知安全的最低 Electron 主版本（由 scripts/update_security_rules.sh 根据 CVE 数据自动计算）
-    private static let minSafeElectronMajor = 43
+    private static let minSafeElectronMajor = 45
 
     /// FrameworkType → CVE JSON `framework` key。systemWebView 明确排除。
     static func cveFrameworkKey(for type: FrameworkType) -> String? {
@@ -329,7 +329,8 @@ struct SecurityAnalyzer {
     /// 版本范围语法：
     /// - 区间用 `||` 分隔（OR）
     /// - 区间内约束用 `,` 分隔（AND），支持 `>=` `>` `<=` `<`
-    /// - 兼容旧数据：多个单独的 `< X`（无下界）视为 OR
+    /// - 仅上界列表（Electron / Python / 旧 Qt）：按支持线语义匹配（PR #7），
+    ///   不是简单「任意上界 OR」——避免 43.x 被 `< 45.0.0` 误伤
     static func isVersionAffected(version: [Int], rangeDescription: String) -> Bool {
         let trimmed = rangeDescription.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !version.isEmpty else { return false }
@@ -338,20 +339,14 @@ struct SecurityAnalyzer {
             $0.trimmingCharacters(in: .whitespaces)
         }.filter { !$0.isEmpty }
 
-        // 旧格式兼容：整段没有 `||`，且每个逗号分段都是单独的 `<`/`<=` 上界 → 按 OR 处理
-        if intervals.count == 1 {
-            let parts = splitConstraints(intervals[0])
-            let onlyUpperBounds = parts.allSatisfy { isUpperBoundOnly($0) }
-            if onlyUpperBounds && parts.count > 1 {
-                return parts.contains { constraint in
-                    matchesConstraint(version: version, constraint: constraint)
-                }
-            }
-        }
-
         return intervals.contains { interval in
             let constraints = splitConstraints(interval)
             guard !constraints.isEmpty else { return false }
+
+            if constraints.allSatisfy({ isUpperBoundOnly($0) }) {
+                return isAffectedBySupportLines(version: version, constraints: constraints)
+            }
+
             return constraints.allSatisfy { matchesConstraint(version: version, constraint: $0) }
         }
     }
@@ -361,8 +356,61 @@ struct SecurityAnalyzer {
         isVersionAffected(version: [major, minor, patch], rangeDescription: rangeDescription)
     }
 
+    /// Electron：每个 major 一条修复线，只与同 major 比较；无对应线且 major 低于所列最高 major → 受影响。
+    /// Python/Qt：同一 major 多条 minor 线，按 major.minor 匹配。
+    private static func isAffectedBySupportLines(version: [Int], constraints: [String]) -> Bool {
+        struct Bound {
+            let components: [Int]
+            let inclusive: Bool
+            var major: Int { components[0] }
+            var minor: Int { components.count > 1 ? components[1] : 0 }
+        }
+
+        var limits: [Bound] = []
+        for constraint in constraints {
+            let t = constraint.trimmingCharacters(in: .whitespaces)
+            let inclusive: Bool
+            let rest: String
+            if t.hasPrefix("<=") {
+                inclusive = true
+                rest = String(t.dropFirst(2)).trimmingCharacters(in: .whitespaces)
+            } else if t.hasPrefix("<") {
+                inclusive = false
+                rest = String(t.dropFirst(1)).trimmingCharacters(in: .whitespaces)
+            } else {
+                continue
+            }
+            let comps = parseVersionComponents(rest)
+            guard !comps.isEmpty else { continue }
+            limits.append(Bound(components: comps, inclusive: inclusive))
+        }
+        guard !limits.isEmpty else { return false }
+
+        let uniqueMajors = Set(limits.map(\.major))
+        if uniqueMajors.count == limits.count {
+            // One bound per major (Electron-style support lines).
+            if let bound = limits.first(where: { $0.major == version[0] }) {
+                let cmp = compareVersions(version, bound.components)
+                return bound.inclusive ? cmp != .orderedDescending : cmp == .orderedAscending
+            }
+            guard let maxMajor = limits.map(\.major).max() else { return false }
+            return version[0] < maxMajor
+        }
+
+        // Multiple bounds share a major (Python/Qt-style major.minor lines).
+        if version.count >= 2,
+           let bound = limits.first(where: { $0.major == version[0] && $0.minor == version[1] }) {
+            let cmp = compareVersions(version, bound.components)
+            return bound.inclusive ? cmp != .orderedDescending : cmp == .orderedAscending
+        }
+        guard let maxLine = limits.max(by: {
+            ($0.major, $0.minor) < ($1.major, $1.minor)
+        }) else { return false }
+        let currentMinor = version.count > 1 ? version[1] : 0
+        return (version[0], currentMinor) < (maxLine.major, maxLine.minor)
+    }
+
     private static func splitConstraints(_ interval: String) -> [String] {
-        // 按 ", " 或 "," 分割，但不要拆开版本号
         var result: [String] = []
         var current = ""
         var i = interval.startIndex
@@ -387,7 +435,7 @@ struct SecurityAnalyzer {
 
     private static func isUpperBoundOnly(_ constraint: String) -> Bool {
         let t = constraint.trimmingCharacters(in: .whitespaces)
-        return t.hasPrefix("< ") || t.hasPrefix("<=") || t.hasPrefix("<")
+        return t.hasPrefix("<=") || t.hasPrefix("<")
     }
 
     private static func matchesConstraint(version: [Int], constraint: String) -> Bool {
