@@ -47,6 +47,9 @@
 "Electron Disk" = "Electron на диске";
 
 /* Detail */
+"App Details" = "Сведения о приложении";
+"Select an app from the list to view details." = "Выберите приложение в списке, чтобы просмотреть сведения.";
+"Show in Finder" = "Показать в Finder";
 "No embedded frameworks" = "Нет встроенных фреймворков";
 
 /* Export */
