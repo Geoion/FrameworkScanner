@@ -49,6 +49,8 @@ final class ScannerViewModel: ObservableObject {
     @Published var needsPermission = false
     @Published var permissionError = false
 
+    @Published var selectedDetailApp: AppInfo?
+
     @Published private(set) var filteredApps: [AppInfo] = []
 
     // MARK: - Computed
