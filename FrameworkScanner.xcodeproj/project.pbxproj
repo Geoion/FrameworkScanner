@@ -37,6 +37,7 @@
 		A14D08ECC1F9FE0162C5F850 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 68A9AA4A9435ADA088B99577 /* Assets.xcassets */; };
 		B4C7E5E8A9E90115E0989BDF /* ElectronAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62FB7B2F88E2D5056DBBA431 /* ElectronAnalyzer.swift */; };
 		BAD7046FADCAD9FBC3F466CF /* SortOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCD4AAA3C4CEEB139F16A3D3 /* SortOption.swift */; };
+		BC77591919753AF0CCEBEBC6 /* MachOReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EA5ED8B1D7EE7294D96475D /* MachOReader.swift */; };
 		BD363C64C536629423389DFE /* electron.json in Resources */ = {isa = PBXBuildFile; fileRef = C20FCDFE2F2EF28395F40D89 /* electron.json */; };
 		C60B4C8C2D777AC654123FA8 /* 2025-09.json in Resources */ = {isa = PBXBuildFile; fileRef = 04CBAC5F16395BDDB52DF55B /* 2025-09.json */; };
 		C6A4F9E0F52FC142BAFA1356 /* jvm.json in Resources */ = {isa = PBXBuildFile; fileRef = AAD8CA358F99D621536536EF /* jvm.json */; };
@@ -79,6 +80,7 @@
 		0E20DE6E3ADB69768417CFC4 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		10C268F32B90F0153FA1528E /* flutter.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = flutter.json; sourceTree = "<group>"; };
 		1D897D6E70D1563B40C4D50F /* FrameworkVersionExtractorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameworkVersionExtractorTests.swift; sourceTree = "<group>"; };
+		1EA5ED8B1D7EE7294D96475D /* MachOReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MachOReader.swift; sourceTree = "<group>"; };
 		26EB2D59FAFF926EA3C47EA9 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		2795B11F83F97C1CEC766449 /* AppDetailWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDetailWindowView.swift; sourceTree = "<group>"; };
 		2AABDDD2FB3B63FAC872D10A /* FrameworkType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameworkType.swift; sourceTree = "<group>"; };
@@ -151,6 +153,7 @@
 				C9F57B6D8CC1DC6976FFFEFF /* FrameworkDetector.swift */,
 				8DC2B42BCF4A67542CFED1F9 /* FrameworkSignatures.swift */,
 				435E687DB839AC65E1EE32FD /* FrameworkVersionExtractor.swift */,
+				1EA5ED8B1D7EE7294D96475D /* MachOReader.swift */,
 				B4110FE665F0C65E67B5B2F7 /* SecurityAnalyzer.swift */,
 				4C8B83414B4F270FA5F9A0B1 /* UpdateService.swift */,
 			);
@@ -411,6 +414,7 @@
 				CFE2F7B6EE99D7AACF7AF59F /* FrameworkSignatures.swift in Sources */,
 				36EEC6C93FF97C18901DFEA8 /* FrameworkType.swift in Sources */,
 				2E2FFC18035F5988B3D6CE93 /* FrameworkVersionExtractor.swift in Sources */,
+				BC77591919753AF0CCEBEBC6 /* MachOReader.swift in Sources */,
 				E70BDD5FA71D811BF6E7AD6B /* ScannerViewModel.swift in Sources */,
 				633C5FCCDC75DE9DDDF10413 /* SecurityAnalyzer.swift in Sources */,
 				FEB0061D521B8DAF8AF9C742 /* SettingsView.swift in Sources */,
