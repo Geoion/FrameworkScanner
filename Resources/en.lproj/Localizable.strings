@@ -50,6 +50,9 @@
 "Electron Disk" = "Electron Disk";
 
 /* Detail */
+"App Details" = "App Details";
+"Select an app from the list to view details." = "Select an app from the list to view details.";
+"Show in Finder" = "Show in Finder";
 "No embedded frameworks" = "No embedded frameworks";
 "Embedded Frameworks" = "Embedded Frameworks";
 "Code Signing" = "Code Signing";
