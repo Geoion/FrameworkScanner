@@ -30,7 +30,7 @@ struct ElectronAnalyzer {
         ]
 
         for location in versionFileLocations {
-            if let content = try? String(contentsOf: location, encoding: .utf8) {
+            if let content = readPrefix(of: location, maxBytes: 256 * 1024) {
                 detail.chromiumVersion = extractChromiumVersion(from: content)
                 if detail.chromiumVersion != nil { break }
             }
@@ -54,6 +54,19 @@ struct ElectronAnalyzer {
         }
 
         return detail
+    }
+
+    private static func readPrefix(of url: URL, maxBytes: Int) -> String? {
+        guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
+        defer { try? handle.close() }
+        let data: Data?
+        if #available(macOS 10.15.4, *) {
+            data = try? handle.read(upToCount: maxBytes)
+        } else {
+            data = handle.readData(ofLength: maxBytes)
+        }
+        guard let data, !data.isEmpty else { return nil }
+        return String(decoding: data, as: UTF8.self)
     }
 
     private static func extractChromiumVersion(from html: String) -> String? {
