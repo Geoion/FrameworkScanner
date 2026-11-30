@@ -20,6 +20,7 @@
 		458AEFA3FAA9F2481AB3B722 /* qt.json in Resources */ = {isa = PBXBuildFile; fileRef = 9A0BB2016993DD56CF5BC55B /* qt.json */; };
 		46D76EABE951C7ECEDEF692E /* 2026-03.json in Resources */ = {isa = PBXBuildFile; fileRef = 04DFBB807D2B74455C06E004 /* 2026-03.json */; };
 		5C3DB8DBF20D73D1E84CB587 /* python.json in Resources */ = {isa = PBXBuildFile; fileRef = 6C2F0DFBC6D6AF1A88B26D76 /* python.json */; };
+		606A2AD399963FE8C891483B /* AppDetailWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2795B11F83F97C1CEC766449 /* AppDetailWindowView.swift */; };
 		633C5FCCDC75DE9DDDF10413 /* SecurityAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4110FE665F0C65E67B5B2F7 /* SecurityAnalyzer.swift */; };
 		699426EE7C7ED5E8BCA7E38D /* StatsBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 975D797325DEE497B9591ED1 /* StatsBarView.swift */; };
 		741DDE7136D7E8EB0DFE1AE4 /* cef.json in Resources */ = {isa = PBXBuildFile; fileRef = A32489349256EC1794FF1629 /* cef.json */; };
@@ -56,6 +57,7 @@
 		0B59A7F75665038124809695 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		0E20DE6E3ADB69768417CFC4 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		26EB2D59FAFF926EA3C47EA9 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		2795B11F83F97C1CEC766449 /* AppDetailWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDetailWindowView.swift; sourceTree = "<group>"; };
 		2AABDDD2FB3B63FAC872D10A /* FrameworkType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameworkType.swift; sourceTree = "<group>"; };
 		2D3D8B79B363E8C92A5F2020 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		30CDB480105734E7594CEDA7 /* 2024-09.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "2024-09.json"; sourceTree = "<group>"; };
@@ -133,6 +135,7 @@
 		347DD82682000E84108F9145 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				2795B11F83F97C1CEC766449 /* AppDetailWindowView.swift */,
 				93E9F6CBCF2D982BC6A5A1B4 /* AppRowView.swift */,
 				B33144B83F8675BF71CD378E /* ChartsWindowView.swift */,
 				2D3D8B79B363E8C92A5F2020 /* ContentView.swift */,
@@ -312,6 +315,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				01730AD9070BA664D1E34D7C /* AppDetailService.swift in Sources */,
+				606A2AD399963FE8C891483B /* AppDetailWindowView.swift in Sources */,
 				9EB89B90FAB6963EB84DF19B /* AppInfo.swift in Sources */,
 				0E3D3D5A8804EF3C947AC924 /* AppRowView.swift in Sources */,
 				881DB9D51D11878D399148E4 /* AppScanner.swift in Sources */,
