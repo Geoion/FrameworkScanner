@@ -1,0 +1,13 @@
+[
+  {
+    "id": "dotnet:CVE-2026-111497",
+    "cveId": "CVE-2026-111497",
+    "framework": "dotnet",
+    "severity": "critical",
+    "summary": "Brotli decoder buffer overflow in .NET runtime decompression paths",
+    "affectedVersionRange": ">= 8.0.0, < 8.0.33 || >= 9.0.0, < 9.0.22 || >= 10.0.0, < 10.0.14",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://devblogs.microsoft.com/dotnet/dotnet-october-2026-oob-security-updates/",
+    "publishedAt": "2026-10-25"
+  }
+]

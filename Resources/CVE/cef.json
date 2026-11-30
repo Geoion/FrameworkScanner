@@ -1,11 +1,34 @@
 [
   {
-    "id": "CVE-2026-11645",
+    "id": "cef:CVE-2026-11645",
     "cveId": "CVE-2026-11645",
     "framework": "cef",
     "severity": "high",
     "summary": "Out-of-bounds read/write in Chromium V8 JavaScript engine allowing sandboxed code execution via crafted HTML page",
     "affectedVersionRange": "< 149.0.7827",
-    "recordedAt": "2026-08-28"
+    "recordedAt": "2026-11-30",
+    "publishedAt": "2026-08-28"
+  },
+  {
+    "id": "cef:CVE-2026-1220",
+    "cveId": "CVE-2026-1220",
+    "framework": "cef",
+    "severity": "high",
+    "summary": "Race in V8 in Google Chrome / CEF prior to Chromium 144.0.7559.99 allowing type confusion via crafted HTML",
+    "affectedVersionRange": "< 144.0.7559.99",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://nvd.nist.gov/vuln/detail/CVE-2026-1220",
+    "publishedAt": "2026-01-20"
+  },
+  {
+    "id": "cef:CVE-2026-0899",
+    "cveId": "CVE-2026-0899",
+    "framework": "cef",
+    "severity": "high",
+    "summary": "Out of bounds memory access in V8 prior to Chromium 144.0.7559.59",
+    "affectedVersionRange": "< 144.0.7559.59",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://nvd.nist.gov/vuln/detail/CVE-2026-0899",
+    "publishedAt": "2026-01-20"
   }
 ]

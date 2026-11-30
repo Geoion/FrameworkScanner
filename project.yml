@@ -9,6 +9,15 @@ settings:
     SWIFT_VERSION: "5.9"
     MACOSX_DEPLOYMENT_TARGET: "13.0"
     DEVELOPMENT_TEAM: "WSGQ32FL62"
+schemes:
+  FrameworkScanner:
+    build:
+      targets:
+        FrameworkScanner: all
+        FrameworkScannerTests: [test]
+    test:
+      targets:
+        - FrameworkScannerTests
 targets:
   FrameworkScanner:
     type: application
@@ -50,3 +59,18 @@ targets:
           ENABLE_HARDENED_RUNTIME: YES
           DEPLOYMENT_POSTPROCESSING: YES
           OTHER_CODE_SIGN_FLAGS: "--timestamp"
+  FrameworkScannerTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: FrameworkScanner
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eskiyin.FrameworkScannerTests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/FrameworkScanner.app/Contents/MacOS/FrameworkScanner"
+        BUNDLE_LOADER: "$(TEST_HOST)"

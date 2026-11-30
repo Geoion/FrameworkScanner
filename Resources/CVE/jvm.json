@@ -1,0 +1,24 @@
+[
+  {
+    "id": "jvm:CVE-2026-114938",
+    "cveId": "CVE-2026-114938",
+    "framework": "jvm",
+    "severity": "critical",
+    "summary": "Java4Shell: out-of-bounds write in OpenJDK optimized Base64 decoder (hotspot/compiler)",
+    "affectedVersionRange": ">= 8.0.0, <= 8.0.512 || >= 11.0.0, <= 11.0.33 || >= 17.0.0, <= 17.0.21 || >= 21.0.0, <= 21.0.13 || >= 25.0.0, <= 25.0.5 || >= 27.0.0, <= 27.0.1",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://openjdk.org/groups/vulnerability/advisories/2026-11-17",
+    "publishedAt": "2026-11-17"
+  },
+  {
+    "id": "jvm:CVE-2026-114939",
+    "cveId": "CVE-2026-114939",
+    "framework": "jvm",
+    "severity": "high",
+    "summary": "OpenJDK Kerberos ticket handling enhancement (security-libs/org.ietf.jgss)",
+    "affectedVersionRange": ">= 8.0.0, <= 8.0.512 || >= 11.0.0, <= 11.0.33 || >= 17.0.0, <= 17.0.21 || >= 21.0.0, <= 21.0.13 || >= 25.0.0, <= 25.0.5 || >= 27.0.0, <= 27.0.1",
+    "recordedAt": "2026-11-30",
+    "sourceURL": "https://openjdk.org/groups/vulnerability/advisories/2026-11-17",
+    "publishedAt": "2026-11-17"
+  }
+]
