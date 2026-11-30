@@ -50,6 +50,9 @@
 "Electron Disk" = "Electron 占用";
 
 /* Detail */
+"App Details" = "应用详情";
+"Select an app from the list to view details." = "从列表中选择一个应用以查看详情。";
+"Show in Finder" = "在 Finder 中显示";
 "No embedded frameworks" = "无内嵌 Framework";
 "Embedded Frameworks" = "内嵌 Framework";
 "Code Signing" = "代码签名";
