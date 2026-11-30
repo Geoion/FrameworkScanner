@@ -1,15 +1,16 @@
 import Foundation
 
-/// Extracts printable ASCII strings from the main executable (sandbox-safe, no `strings` process).
+/// Looks for framework markers in an executable without spawning `strings`.
+/// Mach-O files are searched only in string sections. Plain files (tests, non-Mach-O)
+/// are scanned in full when small, otherwise only a short head and tail.
 /// Results are cached by path + size + mtime + marker set.
 struct BinaryFingerprintScanner {
     private static let cacheQueue = DispatchQueue(label: "com.eskiyin.FrameworkScanner.binaryFingerprint")
     private static var cache: [CacheKey: CacheValue] = [:]
-    private static let minLength = 6
-    /// Binaries at or under this size are scanned in full.
-    private static let fullScanLimit = 80 * 1024 * 1024
-    /// For larger binaries, scan the head and tail (crate/panic paths often survive in both).
-    private static let headTailBytes = 48 * 1024 * 1024
+    /// Non-Mach-O files at or under this size are scanned in full.
+    private static let plainFileScanLimit: Int64 = 8 * 1024 * 1024
+    /// Head/tail window used when a large file has no Mach-O string sections.
+    private static let plainHeadTailBytes: Int64 = 4 * 1024 * 1024
 
     private struct CacheKey: Hashable {
         let path: String
@@ -73,74 +74,78 @@ struct BinaryFingerprintScanner {
         fileSize: Int64
     ) -> FrameworkType? {
         guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
-
         defer { try? handle.close() }
 
-        if fileSize <= fullScanLimit {
-            return consumeRegion(handle: handle, offset: 0, length: fileSize, markers: markers)
+        let info = MachOReader.imageInfo(at: url)
+        if !info.stringRanges.isEmpty {
+            var blob = Data()
+            for range in info.stringRanges {
+                guard let chunk = readRegion(handle: handle, offset: range.offset, length: range.length) else { continue }
+                blob.append(chunk)
+                blob.append(0)
+            }
+            if let hit = firstMatch(in: blob, markers: markers) {
+                return hit
+            }
         }
 
-        if let hit = consumeRegion(handle: handle, offset: 0, length: Int64(headTailBytes), markers: markers) {
+        if fileSize <= plainFileScanLimit {
+            guard let blob = readRegion(handle: handle, offset: 0, length: UInt64(fileSize)) else { return nil }
+            return firstMatch(in: blob, markers: markers)
+        }
+
+        if let head = readRegion(handle: handle, offset: 0, length: UInt64(plainHeadTailBytes)),
+           let hit = firstMatch(in: head, markers: markers) {
             return hit
         }
-        let tailOffset = max(Int64(0), fileSize - Int64(headTailBytes))
-        return consumeRegion(handle: handle, offset: tailOffset, length: Int64(headTailBytes), markers: markers)
+        let tailOffset = UInt64(max(Int64(0), fileSize - plainHeadTailBytes))
+        guard let tail = readRegion(handle: handle, offset: tailOffset, length: UInt64(plainHeadTailBytes)) else {
+            return nil
+        }
+        return firstMatch(in: tail, markers: markers)
     }
 
-    private static func consumeRegion(
-        handle: FileHandle,
-        offset: Int64,
-        length: Int64,
-        markers: [(marker: String, type: FrameworkType)]
-    ) -> FrameworkType? {
+    private static func readRegion(handle: FileHandle, offset: UInt64, length: UInt64) -> Data? {
         guard length > 0 else { return nil }
         do {
-            try handle.seek(toOffset: UInt64(offset))
+            try handle.seek(toOffset: offset)
         } catch {
             return nil
         }
+        let count = Int(min(length, UInt64(Int.max)))
+        if #available(macOS 10.15.4, *) {
+            return try? handle.read(upToCount: count)
+        }
+        return handle.readData(ofLength: count)
+    }
 
-        var left = length
-        var current = Data()
-        current.reserveCapacity(128)
-
-        while left > 0 {
-            let chunkSize = Int(min(left, 1024 * 1024))
-            let chunk: Data
-            if #available(macOS 10.15.4, *) {
-                chunk = (try? handle.read(upToCount: chunkSize)) ?? Data()
-            } else {
-                chunk = handle.readData(ofLength: chunkSize)
+    /// Rule priority wins: the earliest marker in the list that occurs anywhere in `blob`.
+    private static func firstMatch(
+        in blob: Data,
+        markers: [(marker: String, type: FrameworkType)]
+    ) -> FrameworkType? {
+        guard !blob.isEmpty else { return nil }
+        let lowered = lowercaseASCII(blob)
+        for entry in markers {
+            let needle = Data(entry.marker.utf8)
+            if lowered.range(of: needle) != nil {
+                return entry.type
             }
-            if chunk.isEmpty { break }
-            left -= Int64(chunk.count)
+        }
+        return nil
+    }
 
-            for byte in chunk {
-                if byte >= 32 && byte <= 126 {
-                    current.append(byte)
-                } else {
-                    if let hit = matchFlush(&current, markers: markers) {
-                        return hit
-                    }
+    private static func lowercaseASCII(_ data: Data) -> Data {
+        var out = data
+        out.withUnsafeMutableBytes { buffer in
+            guard let base = buffer.baseAddress?.assumingMemoryBound(to: UInt8.self) else { return }
+            for index in 0..<buffer.count {
+                let byte = base[index]
+                if byte >= 65 && byte <= 90 {
+                    base[index] = byte &+ 32
                 }
             }
         }
-        return matchFlush(&current, markers: markers)
-    }
-
-    private static func matchFlush(
-        _ current: inout Data,
-        markers: [(marker: String, type: FrameworkType)]
-    ) -> FrameworkType? {
-        defer { current.removeAll(keepingCapacity: true) }
-        guard current.count >= minLength,
-              let string = String(data: current, encoding: .ascii)?.lowercased() else {
-            return nil
-        }
-        // Preserve rule priority: first marker list order wins.
-        for entry in markers where string.contains(entry.marker) {
-            return entry.type
-        }
-        return nil
+        return out
     }
 }
