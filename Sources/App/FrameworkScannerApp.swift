@@ -30,6 +30,15 @@ struct FrameworkScannerApp: App {
         .windowStyle(.titleBar)
         .defaultSize(width: 640, height: 700)
 
+        Window(L("App Details"), id: "app-detail") {
+            AppDetailWindowView()
+                .id(appState.languageRefreshId)
+                .environmentObject(appState)
+                .environmentObject(viewModel)
+        }
+        .windowStyle(.titleBar)
+        .defaultSize(width: 800, height: 560)
+
         Settings {
             SettingsView()
                 .id(appState.languageRefreshId)
